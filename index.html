@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #252044, #0b0b19 75%);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 80% 30%, #e8c98c 99%, transparent),
+    radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
+    radial-gradient(2px 2px at 65% 85%, white 99%, transparent),
+    radial-gradient(1px 1px at 90% 60%, #e8c98c 99%, transparent);
+  background-size: 180px 180px;
+  animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: auto;
+  padding: 85px 24px;
+}
+
+.small {
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  font-size: 10px;
+  color: #d6bd91;
+  animation: fade 2s both;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 12vw, 100px);
+  font-weight: normal;
+  color: #f1d8a5;
+  margin: 25px 0 5px;
+  text-shadow: 0 0 35px #d4ae7044;
+  animation: appear 2s both;
+}
+
+.year {
+  font-size: 14px;
+  letter-spacing: 12px;
+  color: #d6bd91;
+  margin-bottom: 60px;
+}
+
+.line {
+  width: 65px;
+  height: 1px;
+  background: #d6bd91;
+  margin: 30px auto;
+}
+
+.intro {
+  color: #d9d4e5;
+  font-weight: 300;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.envelope {
+  margin: 45px auto 25px;
+  width: 85px;
+  height: 65px;
+  border: 1px solid #d6bd91;
+  position: relative;
+  cursor: pointer;
+  transition: .5s;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  border-radius: 4px;
+}
+
+.envelope:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 0 35px #d6bd9144;
+}
+
+.hint {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #d6bd91;
+}
+
+.letter {
+  display: none;
+  margin: 35px auto;
+  padding: 35px 25px;
+  max-width: 540px;
+  background: #ffffff08;
+  border: 1px solid #d6bd9144;
+  border-radius: 3px;
+  line-height: 2.1;
+  font-size: 13px;
+  color: #e7e1ef;
+  animation: appear 1.2s both;
+}
+
+.letter h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 43px;
+  color: #f1d8a5;
+  font-weight: normal;
+}
+
+button {
+  background: transparent;
+  border: 1px solid #d6bd91;
+  color: #e9d4ac;
+  padding: 15px 25px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .4s;
+  margin-top: 25px;
+}
+
+button:hover {
+  background: #d6bd91;
+  color: #151321;
+}
+
+#fortune {
+  color: #f1d8a5;
+  font-family: 'Great Vibes', cursive;
+  font-size: 35px;
+  margin-top: 25px;
+  min-height: 60px;
+}
+
+footer {
+  margin-top: 75px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #8d849f;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.snow {
+  position: fixed;
+  top: -10px;
+  color: #fff;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 2;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<main>
+  <div class="small">a little letter for someone special</div>
+
+  <h1>С Новым годом</h1>
+  <div class="year">2 0 2 7</div>
+
+  <div class="line"></div>
+
+  <p class="intro">
+    Есть люди, которым не нужно желать чего-то особенного,<br>
+    потому что само их присутствие уже делает мир чуточку лучше.<br>
+    Но сегодня я всё-таки хочу пожелать тебе кое-что...
+  </p>
+
+  <div class="envelope" onclick="openLetter()">✉</div>
+  <div class="hint">НАЖМИ НА ПИСЬМО</div>
+
+  <div class="letter" id="letter">
+    <h2>Для тебя...</h2>
+
+    Я хочу, чтобы в новом году у тебя было как можно больше
+    моментов, которые захочется остановить.
+
+    <br><br>
+
+    Чтобы однажды ты проснулась и поняла:
+    жизнь складывается именно так, как тебе хотелось.
+    Чтобы случайные дни становились лучшими воспоминаниями,
+    мечты переставали быть просто мечтами,
+    а рядом всегда оказывались люди, с которыми можно
+    быть собой.
+
+    <br><br>
+
+    Желаю тебе не просто счастья — а того самого,
+    настоящего, тихого счастья, когда ничего не нужно
+    доказывать, никуда торопиться и ни с кем себя сравнивать.
+
+    <br><br>
+
+    И пусть 2027 год удивит тебя настолько приятно,
+    что в конце ты скажешь:
+    «Вот это был мой год».
+
+    <br><br>
+
+    Спасибо, что ты есть в моей жизни. ❤️
+
+    <h2>С любовью и самыми тёплыми пожеланиями ✨</h2>
+
+    <button onclick="showFortune()">ТВОЁ ПРЕДСКАЗАНИЕ НА 2027</button>
+    <div id="fortune"></div>
+  </div>
+
+  <footer>
+    MADE WITH LOVE · NEW YEAR 2027
+  </footer>
+</main>
+
+<script>
+function openLetter() {
+  const letter = document.getElementById('letter');
+  letter.style.display = 'block';
+  document.querySelector('.envelope').style.transform = 'scale(0.8)';
+  letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+const fortunes = [
+  'Тебя ждёт год, который превзойдёт твои ожидания ✨',
+  'Одна неожиданная встреча изменит многое 🌙',
+  'Твоя давняя мечта станет ближе, чем кажется 💫',
+  'Впереди много поводов смеяться до слёз ❤️',
+  'Этот год подарит тебе воспоминания на всю жизнь 🥂'
+];
+
+function showFortune() {
+  const random = fortunes[Math.floor(Math.random() * fortunes.length)];
+  document.getElementById('fortune').textContent = random;
+}
+
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement('div');
+  snow.className = 'snow';
+  snow.textContent = '✦';
+  snow.style.left = Math.random() * 100 + 'vw';
+  snow.style.animationDuration = (5 + Math.random() * 10) + 's';
+  snow.style.animationDelay = Math.random() * 8 + 's';
+  snow.style.fontSize = (5 + Math.random() * 9) + 'px';
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
